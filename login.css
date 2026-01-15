@@ -1,0 +1,228 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #0c0f0a;
+}
+
+/* BACKGROUND */
+.background {
+    width: 100%;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, #8f94fb, transparent 35%),
+        radial-gradient(circle at bottom right, #dd1818, transparent 43%),
+        #302b63;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 550px;
+    display: flex;
+    color: white;
+}
+
+/* LEFT SECTION */
+.left {
+    flex: 1;
+    padding: 60px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.logo img {
+    width: 17vh;
+    height: 17vh;
+}
+
+/* HERO TEXT */
+.left h1 {
+    color: rgb(255, 223, 41);
+    font-size: clamp(3rem, 8vw, 11vh);
+    margin-bottom: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    line-height: 1.05;
+
+    text-shadow:
+        0 0 12px rgba(255, 223, 41, 0.35),
+        0 0 28px rgba(255, 223, 41, 0.25),
+        0 0 60px rgba(255, 223, 41, 0.20),
+        0 0 120px rgba(255, 223, 41, 0.15);
+}
+
+.left p {
+    font-family: monospace;
+    font-size: 14px;
+    color: #cfcfcf;
+    line-height: 1.7;
+    max-width: 420px;
+}
+
+/* RIGHT SECTION */
+.right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* LOGIN BOX */
+.login-box {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+}
+
+/* LOGIN HEADERS */
+.login-box h3 {
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.login-box span {
+    font-size: 11px;
+    color: #bdbdbd;
+}
+
+/* INPUTS */
+.login-box input {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 14px;
+}
+
+.login-box input::placeholder {
+    color: #d0d0d0;
+}
+
+/* BUTTON */
+.login-box button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background: #b6ff00;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-box button:hover {
+    background: #ccff33;
+}
+
+/* FORGOT LINK */
+.forgot {
+    display: block;
+    margin-top: 18px;
+    font-size: 12px;
+    color: #cfcfcf;
+    text-decoration: none;
+}
+
+.forgot:hover {
+    text-decoration: underline;
+}
+
+/* BUTTON LINK RESET */
+button a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ============================= */
+/* RESPONSIVE BREAKPOINTS */
+/* ============================= */
+
+/* Tablets */
+@media (max-width: 1024px) {
+    .left {
+        padding: 40px;
+    }
+
+    .logo img {
+        width: 14vh;
+        height: 14vh;
+    }
+}
+
+/* Tablets & phones */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .left {
+        padding: 30px;
+    }
+
+    .logo {
+        justify-content: center;
+    }
+
+    .left p {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .right {
+        margin-top: 30px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .background {
+        padding: 40px 15px;
+    }
+
+    .left {
+        padding: 20px;
+    }
+
+    .login-box {
+        padding: 30px 20px;
+    }
+
+    .login-box input,
+    .login-box button {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .logo img {
+        width: 11vh;
+        height: 11vh;
+    }
+}

@@ -1,0 +1,176 @@
+.gallery {
+    min-height: 100vh;
+    width: 100%;
+    padding: 60px 40px;
+    box-sizing: border-box;
+
+    background: linear-gradient(270deg,
+            #0f2027,
+            #203a43,
+            #2c5364,
+            #1a1a2e);
+    background-size: 600% 600%;
+    animation: galleryGradient 12s ease infinite;
+
+    color: #fff;
+    font-family: "Bebas Neue", sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Split container */
+.gallery-container.split {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1400px;
+    width: 100%;
+    gap: 40px;
+}
+
+/* LEFT SIDE: Big Title */
+.gallery-left {
+    flex: 0 0 45%;
+    /* Left side = 45% width */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 20px;
+}
+.gallery-left h1 {
+    font-family: "Boldonse", system-ui;
+    font-size: 5rem;
+    /* Huge text */
+    color: #00ffcc;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    line-height: 1;
+    text-shadow:
+        0 0 10px #00ffcc,
+        0 0 25px rgba(0, 255, 204, 0.3);
+}
+
+.gallery-left p {
+    font-family: "Edu NSW ACT Cursive", cursive;
+        font-optical-sizing: auto;
+        font-weight: <weight>;
+        font-style: normal;
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 40px;
+}
+
+/* RIGHT SIDE: Images + Button */
+.gallery-right {
+    flex: 1;
+    /* Right side fills remaining space */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* bigger images */
+    gap: 20px;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 220px;
+    /* bigger images */
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 255, 204, 0.5);
+}
+
+/* Button */
+.gallery-btn {
+    display: inline-block;
+    padding: 20px 50px;
+    /* bigger button */
+    background: #111;
+    color: #00ffcc;
+    font-family: "Boldonse", system-ui;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 2px solid #00ffcc;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.gallery-btn:hover {
+    color: #111;
+    background: #00ffcc;
+    box-shadow:
+        0 0 10px #00ffcc,
+        0 0 30px rgba(0, 255, 204, 0.7);
+}
+
+/* Gradient animation */
+@keyframes galleryGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ================== */
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+    .gallery-left h1 {
+        font-size: 10rem;
+    }
+
+    .gallery-left p {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .gallery-container.split {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .gallery-left {
+        flex: 1;
+        align-items: center;
+        text-align: center;
+    }
+
+    .gallery-left h1 {
+        font-size: 8rem;
+    }
+
+    .gallery-left p {
+        font-size: 1.5rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+}

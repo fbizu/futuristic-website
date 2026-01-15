@@ -1,0 +1,82 @@
+/* ================== */
+/* FOOTER SECTION */
+/* ================== */
+.footer {
+    border: solid 1px #00ffcc;
+    text-shadow: 0 0 5px #00ffcc, 0 0 15px rgba(0, 255, 204, 0.4);
+    border-radius: 8px;
+    position: relative;
+    /* needed for pseudo-elements */
+    z-index: 5;
+    /* above overlay */
+    padding: 60px 40px 40px 40px;
+    background: #111;
+    /* fallback */
+    overflow: hidden;
+    /* hide blur overflow */
+    color: white;
+    font-family: "Bebas Neue", sans-serif;
+}
+
+/* FOOTER CONTAINER */
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* FOOTER SECTIONS */
+.footer-section {
+    flex: 1 1 250px;
+}
+
+.footer-section h3 {
+    font-size: 2rem;
+    color: #00ffcc;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    text-shadow: 0 0 5px #00ffcc, 0 0 15px rgba(0, 255, 204, 0.4);
+}
+
+.footer-section p,
+.footer-section li,
+.footer-section a {
+    font-size: 1rem;
+    color: #ccc;
+    line-height: 1.6;
+    text-decoration: none;
+}
+
+.footer-section a:hover {
+    color: orange;
+    text-shadow: 0 0 5px #00ffcc;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-section .social-icons a {
+    font-size: 1.5rem;
+    margin-right: 15px;
+    color: #00ffcc;
+    transition: 0.3s ease;
+}
+
+.footer-section .social-icons a:hover {
+    color: #ff00ff;
+    text-shadow: 0 0 8px #ff00ff;
+}
+
+/* FOOTER BOTTOM */
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 1rem;
+    color: #888;
+}
+

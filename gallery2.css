@@ -1,0 +1,138 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* PAGE BACKGROUND */
+body {
+    background: #111;
+    color: white;
+}
+
+/* TOP TITLE */
+.gallery-title {
+    font-family: 'Bebas Neue', sans-serif;
+    text-align: center;
+    margin: 40px 0 30px;
+    font-size: 15vh;
+    letter-spacing: 2px;
+}
+
+/* GALLERY GRID */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    /* SPACE BETWEEN PICTURES */
+    padding: 0 20px 40px;
+}
+
+/* IMAGE ITEM */
+.item {
+    position: relative;
+    height: 240px;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+/* OVERLAY */
+.item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    transition: 0.3s;
+}
+
+/* TEXT */
+.item span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    letter-spacing: 2px;
+    font-size: 14px;
+    z-index: 2;
+}
+
+/* HOVER EFFECT */
+.item:hover::after {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.item:hover {
+    transform: scale(1.02);
+    transition: 0.3s ease;
+}
+
+/* PLACEHOLDER IMAGES */
+.item:nth-child(1) {
+    background-image: url('pic/images.jpg');
+}
+
+.item:nth-child(2) {
+    background-image: url('pic/images\ \(1\).jpg');
+}
+
+.item:nth-child(3) {
+    background-image:url('pic/image\ 2.jpg');
+}
+
+.item:nth-child(4) {
+    background-image: url('pic/image\ 3.jpg');
+}
+
+.item:nth-child(5) {
+    background-image: url('pic/image\ 4.jpg');
+}
+
+.item:nth-child(6) {
+    background-image: url('pic/image\ 5.jpg');
+}
+
+.item:nth-child(7) {
+    background-image: url('pic/image\ 77.jpg');
+}
+
+.item:nth-child(8) {
+    background-image: url('pic/image\ 7.jpg');
+}
+
+.item:nth-child(9) {
+    background-image: url('pic/image\ 8.jpg');
+}
+
+.item:nth-child(10) {
+    background-image: url('pic/image\ 9.jpg');
+}
+
+.item:nth-child(11) {
+    background-image: url('pic/image\ 10.jpg');
+}
+
+.item:nth-child(12) {
+    background-image: url('pic/image\ 11.jpg');
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-title {
+        font-size: 28px;
+    }
+}

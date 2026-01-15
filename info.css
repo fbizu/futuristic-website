@@ -1,0 +1,174 @@
+:root {
+    --neon-pink: #ff2fd7;
+    --neon-blue: #00f7ff;
+    --neon-green: #39ff14;
+    --bg-dark: #0b0b12;
+    --card-bg: rgba(0, 0, 0, 0.45);
+}
+
+/* GLOBAL RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    color: #eaeaff;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: linear-gradient(270deg,
+            #0f2027,
+            rgba(4, 10, 77, 0.83),
+            #225266,
+            #0c0c2e);
+    background-size: 600% 600%;
+    animation: galleryGradient 12s ease infinite;
+    font-family: monospace;
+}
+
+@keyframes galleryGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* HEADER */
+header {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+header h1 {
+    font-size: clamp(3rem, 12vw, 15vh);
+    /* Responsive font scaling */
+    color: var(--neon-blue);
+    text-shadow: 0 0 15px rgba(0, 247, 255, 0.6);
+}
+
+/* CONTAINER */
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 900px;
+    margin: auto;
+}
+
+/* CARDS */
+.card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: clamp(20px, 4vw, 40px);
+    /* Responsive padding */
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    padding: 2px;
+    background: linear-gradient(135deg,
+            var(--neon-pink),
+            var(--neon-blue),
+            var(--neon-green));
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 35px rgba(0, 247, 255, 0.3);
+}
+
+/* CARD TITLES */
+.card h2 {
+    margin-bottom: 15px;
+    font-size: clamp(1.5rem, 5vw, 1.8rem);
+    /* Responsive font size */
+    font-family: 'Bebas Neue', sans-serif;
+}
+
+.culture h2 {
+    color: var(--neon-pink);
+}
+
+.food h2 {
+    color: #ffb703;
+}
+
+.lifestyle h2 {
+    color: var(--neon-green);
+}
+
+.healthcare h2 {
+    color: var(--neon-blue);
+}
+
+.innovation h2 {
+    color: #ffd84d;
+}
+
+/* CARD TEXT */
+.card p {
+    line-height: 1.7;
+    font-size: clamp(0.95rem, 2vw, 1.05rem);
+    /* Responsive */
+    color: #dcdcff;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    margin-top: 60px;
+    font-size: clamp(0.8rem, 2vw, 0.9rem);
+    color: #8a8aff;
+}
+
+/* MEDIA QUERIES FOR SMALL DEVICES */
+@media (max-width: 768px) {
+    .container {
+        gap: 20px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 6vw;
+    }
+
+    .card h2 {
+        font-size: 5vw;
+    }
+
+    .card p {
+        font-size: 3.5vw;
+    }
+
+    footer {
+        font-size: 3vw;
+    }
+}

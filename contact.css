@@ -1,0 +1,160 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #fff;
+    background: linear-gradient(270deg,
+                    #060d10,
+                    purple,
+                    BLACK,
+                    darkgreen);
+    background-size: 400% 400%;
+    animation: darkFlow 10s ease infinite;
+}
+
+@keyframes darkFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* CONTACT BOX – BIGGER GLASS */
+.contact-box {
+    width: 100%;
+    max-height: 93vh;
+    max-width: 500px;
+    /* BIGGER */
+    padding: 48px;
+    /* MORE SPACE */
+
+        background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+        
+            border-radius: 7px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-top: 1px solid rgba(255, 255, 255, 0.45);
+            border-left: 1px solid rgba(255, 255, 255, 0.45);
+        
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.35);
+
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* GLASS HIGHLIGHT EDGE */
+.contact-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.25),
+            transparent 40%);
+    pointer-events: none;
+}
+
+/* TITLE */
+h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.6rem;
+    color: yellow;
+    margin-bottom: 28px;
+    letter-spacing: 2px;
+    text-shadow:
+                0 0 12px rgba(255, 223, 41, 0.35),
+                0 0 28px rgba(255, 223, 41, 0.25),
+                0 0 60px rgba(255, 223, 41, 0.20),
+                0 0 120px rgba(255, 223, 41, 0.15);
+}
+
+/* INPUTS */
+input,
+textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 18px;
+
+    background: rgba(0, 0, 0, 0.45);
+    color: white;
+    font-size: 1.05em;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 0, 0.6);
+    outline: none;
+    box-sizing: border-box;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: rgb(233, 225, 225);
+    font-family: 'bebas neue', sans-serif;
+}
+
+textarea {
+    resize: none;
+    min-height: 120px;
+}
+
+input:focus,
+textarea:focus {
+    border-color: skyblue;
+    box-shadow: 0 0 8px skyblue;
+}
+
+/* BUTTON – SAME STYLE, BLACK BORDER */
+button {
+    width: 100%;
+    height: 54px;
+
+    background-color: rgba(4, 4, 4, 0.536);
+    border: 1px solid yellow;
+    color: white;
+    font-family: 'bebas neue', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+}
+button a{
+    text-decoration: none;
+    color: inherit;
+}
+button:hover {
+    color: #00eaff;
+    box-shadow:
+        0 0 3px #00eaff,
+        0 0 12px rgba(0, 234, 255, 0.8);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .contact-box {
+        padding: 32px;
+        max-width: 92%;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+}

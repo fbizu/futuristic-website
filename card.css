@@ -1,0 +1,216 @@
+/* =========================
+   TITLE
+========================= */
+.title {
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.title h1 {
+    font-size: 70px;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    color: white;
+        font-family: "Bebas Neue", sans-serif;
+            font-style: normal;
+}
+
+/* =========================
+   CARD SECTION
+========================= */
+.card-section {
+    min-height: 100vh;
+    width: 100%;
+    padding: 80px 20px 40px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+
+    background: linear-gradient(135deg,
+            #ff2a68,
+            darkred,
+            darkblue,
+            darkorange,
+            darkblue);
+    background-size: 600% 600%;
+    animation: futuristicGradient 10s ease infinite;
+}
+
+@keyframes futuristicGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* =========================
+   CARDS WRAPPER
+========================= */
+.cards-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   CARD BASE STYLE
+========================= */
+.card1,
+.card2,
+.card3 {
+    width: 250px;
+    height: 350px;
+    padding: 16px;
+    margin: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-top: 1px solid rgba(255, 255, 255, 0.45);
+    border-left: 1px solid rgba(255, 255, 255, 0.45);
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.25),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card1:hover,
+.card2:hover,
+.card3:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 14px 45px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+/* =========================
+   CARD CONTENT
+========================= */
+.card1 h1,
+.card2 h1,
+.card3 h1 {
+    font-size: 20px;
+    color: white;
+    margin-bottom: 10px;
+    font-family: 'bebas neue', sans-serif;
+    letter-spacing: 2px;
+}
+
+.card1 img,
+.card2 img,
+.card3 img {
+    width: 100%;
+    height: 60%;
+    object-fit: contain;
+}
+
+.card3 img {
+    height: 70%;
+}
+
+/* =========================
+   BUTTON
+========================= */
+.card1 button,
+.card2 button,
+.card3 button {
+    width: 100%;
+    padding: 12px 16px;
+
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 10px;
+
+    color: #fff;
+    font-size: 20px;
+    font-weight: 500;
+    font-family: 'bebas neue', sans-serif;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+button a {
+    text-decoration: none;
+    color: inherit;
+}
+.card1 button:hover,
+.card2 button:hover,
+.card3 button:hover {
+    color: #00ffcc;
+    border-color: #00ffcc;
+    box-shadow:
+        0 0 6px #00ffcc,
+        0 0 14px #00ffcc,
+        0 0 30px rgba(0, 255, 204, 0.7);
+}
+
+.card1 button:active,
+.card2 button:active,
+.card3 button:active {
+    transform: scale(0.95);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+/* Tablet */
+@media (max-width: 1024px) {
+
+    .card1,
+    .card2,
+    .card3 {
+        width: 220px;
+        height: 320px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .cards-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card1,
+    .card2,
+    .card3 {
+        width: 90%;
+        max-width: 320px;
+        height: auto;
+    }
+
+    .card1 img,
+    .card2 img,
+    .card3 img {
+        height: 180px;
+    }
+
+    .card1 button,
+    .card2 button,
+    .card3 button {
+        font-size: 14px;
+        padding: 10px;
+    }
+}

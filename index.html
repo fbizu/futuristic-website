@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="card.css">
+    <link rel="stylesheet" href="gallery.css">
+    <link rel="stylesheet" href="footer.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <div include-html="main.html" class="section"></div>
+    <div include-html="card.html" class="section"></div>
+    <div include-html="gallery.html" class="section"></div>
+    <div include-html="footer.html" class="section"></div>
+    <script> 
+    function includeHTML()
+     { var z, i, file; z = document.querySelectorAll("[include-html]");
+      for (i = 0; i < z.length; i++)
+       {
+         file = z[i].getAttribute("include-html");
+       if (file) { const el = z[i]; 
+       fetch(file).then(response => response.text()).then(data => { el.innerHTML = data;
+        el.removeAttribute("include-html");
+         includeHTML(); }).catch(() => { el.innerHTML = "Content not found"; });
+          return;
+         }
+         }
+         } 
+          includeHTML();
+           </script>
+</body>
+
+</html>
